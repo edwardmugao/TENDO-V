@@ -1,10 +1,9 @@
- 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Tendo Valley College | Excellence in Teacher Education</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Tendo Valley College | Diploma & Certificate | Teacher Training Institute</title>
     <style>
         * {
             margin: 0;
@@ -13,66 +12,58 @@
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
-            line-height: 1.5;
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #fefcf5;
             color: #1e2a3e;
-            background: #f9fafb;
+            line-height: 1.5;
         }
 
         .container {
             max-width: 1280px;
             margin: 0 auto;
-            padding: 0 24px;
+            padding: 0 28px;
         }
 
         /* Top Bar */
         .top-bar {
             background: #0f2b3d;
-            color: white;
+            color: #f5f0e0;
             padding: 8px 0;
             font-size: 0.85rem;
         }
-
         .top-bar .container {
             display: flex;
             justify-content: flex-end;
-            gap: 28px;
+            gap: 32px;
         }
-
         .top-bar a {
             color: #f7d44a;
             text-decoration: none;
-            font-weight: 500;
+            font-weight: 600;
             transition: 0.2s;
         }
+        .top-bar a:hover { color: white; text-decoration: underline; }
 
-        .top-bar a:hover {
-            color: white;
-            text-decoration: underline;
-        }
-
-        /* Header & Logo */
+        /* Header */
         header {
             background: white;
-            border-bottom: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e9e2d0;
         }
-
         .logo-section {
             display: flex;
             align-items: center;
-            gap: 20px;
-            padding: 20px 0;
+            gap: 22px;
+            padding: 24px 0;
         }
-
         .school-title {
-            font-size: 1.6rem;
+            font-size: 1.75rem;
+            font-weight: 800;
             color: #0f2b3d;
             letter-spacing: -0.3px;
         }
-
         .school-motto {
             font-style: italic;
-            color: #4a627a;
+            color: #576f8b;
             font-weight: 500;
         }
 
@@ -81,26 +72,22 @@
             background: #1e3a5f;
             position: sticky;
             top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            z-index: 1020;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.08);
         }
-
         .nav-container {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-
         .nav-links {
             display: flex;
             list-style: none;
             gap: 2px;
         }
-
         .nav-links li {
             position: relative;
         }
-
         .nav-links li a {
             display: block;
             padding: 16px 20px;
@@ -110,45 +97,38 @@
             transition: 0.2s;
             font-size: 0.95rem;
         }
-
         .nav-links li a:hover {
             background: #0f2b3d;
-            border-radius: 6px 6px 0 0;
+            border-radius: 8px 8px 0 0;
         }
-
-        /* Dropdown */
         .dropdown {
             position: absolute;
             top: 100%;
             left: 0;
             background: white;
-            min-width: 220px;
-            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
-            border-radius: 0 0 8px 8px;
+            min-width: 240px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+            border-radius: 0 0 14px 14px;
             opacity: 0;
             visibility: hidden;
             transition: 0.2s;
             z-index: 100;
             list-style: none;
         }
-
         .nav-links li:hover .dropdown {
             opacity: 1;
             visibility: visible;
         }
-
         .dropdown li a {
             color: #1e3a5f;
             padding: 12px 18px;
             font-weight: 500;
-            border-bottom: 1px solid #edf2f7;
+            border-bottom: 1px solid #f0e9db;
         }
-
         .dropdown li a:hover {
-            background: #f0f4f9;
+            background: #f7f3e8;
             border-radius: 0;
         }
-
         .mobile-menu {
             display: none;
             font-size: 28px;
@@ -159,10 +139,9 @@
         /* Hero Slider */
         .hero-slider {
             position: relative;
-            height: 500px;
+            height: 520px;
             overflow: hidden;
         }
-
         .slide {
             position: absolute;
             top: 0;
@@ -172,681 +151,522 @@
             background-size: cover;
             background-position: center 30%;
             opacity: 0;
-            transition: opacity 0.6s ease-in-out;
+            transition: opacity 0.7s ease;
             display: flex;
             align-items: center;
         }
-
-        .slide.active {
-            opacity: 1;
-            z-index: 1;
-        }
-
+        .slide.active { opacity: 1; z-index: 1; }
         .slide-content {
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0, 0, 0, 0.55);
+            backdrop-filter: blur(5px);
             padding: 40px;
-            max-width: 600px;
-            margin-left: 8%;
-            border-radius: 20px;
+            max-width: 620px;
+            margin-left: 7%;
+            border-radius: 32px;
             color: white;
-            backdrop-filter: blur(3px);
         }
-
-        .slide-content h2 {
-            font-size: 2.5rem;
-            margin-bottom: 16px;
-        }
-
+        .slide-content h2 { font-size: 2.6rem; margin-bottom: 16px; }
         .btn {
             display: inline-block;
             background: #f7d44a;
             color: #1e3a5f;
-            padding: 12px 28px;
+            padding: 12px 32px;
             border-radius: 40px;
             font-weight: bold;
             margin-top: 20px;
             text-decoration: none;
             transition: 0.2s;
         }
-
-        .btn:hover {
-            background: #ffdf6e;
-            transform: translateY(-2px);
-        }
-
+        .btn:hover { background: #ffde6e; transform: translateY(-3px); }
         .slider-nav {
             position: absolute;
-            bottom: 25px;
-            left: 0;
-            right: 0;
+            bottom: 24px;
+            left: 0; right: 0;
             display: flex;
             justify-content: center;
-            gap: 12px;
+            gap: 14px;
             z-index: 3;
         }
-
         .slider-dot {
-            width: 13px;
-            height: 13px;
-            background: rgba(255,255,255,0.6);
+            width: 12px; height: 12px;
+            background: rgba(255,255,240,0.7);
             border-radius: 50%;
             cursor: pointer;
         }
+        .slider-dot.active { background: #f7d44a; transform: scale(1.25); }
 
-        .slider-dot.active {
-            background: #f7d44a;
-            transform: scale(1.2);
-        }
-
-        /* sections */
-        .content-section {
+        /* Section styles */
+        .section {
             padding: 70px 0;
-            background: white;
         }
-
+        .section-light { background: #ffffff; }
+        .section-alt { background: #f9f6ef; }
         .section-title {
-            font-size: 2rem;
+            font-size: 2.2rem;
             text-align: center;
             margin-bottom: 48px;
             color: #0f2b3d;
-            position: relative;
+            font-weight: 700;
         }
-
         .section-title:after {
             content: '';
             display: block;
-            width: 80px;
+            width: 85px;
             height: 4px;
             background: #f7d44a;
-            margin: 12px auto 0;
+            margin: 14px auto 0;
+            border-radius: 4px;
         }
 
-        .features {
+        /* Features grid */
+        .features-grid {
             display: flex;
             flex-wrap: wrap;
-            gap: 30px;
+            gap: 32px;
             justify-content: center;
         }
-
         .feature-card {
-            background: #fefce8;
-            border-radius: 28px;
-            padding: 30px 25px;
+            background: white;
+            border-radius: 32px;
+            padding: 32px 24px;
             flex: 1;
             min-width: 260px;
             text-align: center;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
-            transition: 0.2s;
+            box-shadow: 0 12px 26px rgba(0,0,0,0.05);
+            transition: all 0.25s;
+            border: 1px solid #f3ecdf;
         }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 30px rgba(0,0,0,0.08); }
+        .feature-icon { font-size: 54px; margin-bottom: 18px; }
 
-        .feature-card:hover {
-            transform: translateY(-6px);
+        /* Programs showcase */
+        .programs-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
         }
-
-        .feature-img {
-            font-size: 52px;
-        }
-
-        /* Announcement Sidebar */
-        .announcements-sidebar {
-            position: fixed;
-            top: 100px;
-            right: 20px;
-            width: 300px;
+        .program-item {
             background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
-            padding: 20px;
-            z-index: 999;
-            border-left: 6px solid #f7d44a;
-            transition: all 0.3s ease;
+            border-radius: 28px;
+            padding: 20px 22px;
+            border-left: 8px solid #f7d44a;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.04);
         }
+        .program-item h3 { color: #1e3a5f; margin-bottom: 12px; font-size: 1.5rem; }
 
-        .close-btn {
-            float: right;
-            background: none;
-            border: none;
-            font-size: 26px;
-            cursor: pointer;
-            color: #4a5568;
+        /* campus & news grid */
+        .campus-grid, .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
         }
-
-        .announcement-item {
-            margin-bottom: 20px;
-            padding-bottom: 12px;
-            border-bottom: 1px dashed #e2e8f0;
+        .card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: 0.2s;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
         }
-
-        .announcement-item h4 {
-            color: #1e3a5f;
-            margin-bottom: 6px;
+        .card-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
         }
+        .card-content { padding: 22px; }
+        .card-content h4 { font-size: 1.35rem; margin-bottom: 8px; }
 
-        .date {
-            font-size: 0.7rem;
-            color: #718096;
-        }
-
-        /* ADMISSIONS REQUIREMENTS + FORM SECTION */
-        .admission-requirements-form {
-            background: #f1f5f9;
-            padding: 60px 0;
-        }
-
+        /* requirements + form */
         .two-columns {
             display: flex;
             flex-wrap: wrap;
             gap: 40px;
         }
-
-        .requirements-box {
+        .requirements-box, .form-box {
             flex: 1;
             background: white;
-            border-radius: 28px;
-            padding: 28px;
+            border-radius: 32px;
+            padding: 32px;
             box-shadow: 0 10px 25px rgba(0,0,0,0.05);
         }
-
-        .requirements-box h3 {
-            font-size: 1.8rem;
-            margin-bottom: 20px;
-            color: #1e3a5f;
-            border-left: 6px solid #f7d44a;
-            padding-left: 16px;
-        }
-
         .req-list {
             list-style: none;
             margin: 20px 0;
         }
-
         .req-list li {
-            margin: 14px 0;
+            margin: 16px 0;
             padding-left: 28px;
             position: relative;
             font-weight: 500;
         }
-
         .req-list li:before {
             content: "✓";
-            color: #f7d44a;
+            color: #f7b32b;
             font-weight: bold;
             position: absolute;
             left: 0;
         }
-
-        .form-box {
-            flex: 1;
-            background: white;
-            border-radius: 28px;
-            padding: 28px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-        }
-
         .form-group {
             margin-bottom: 20px;
         }
-
         .form-group label {
-            display: block;
             font-weight: 600;
+            display: block;
             margin-bottom: 6px;
         }
-
         .form-group input, .form-group select, .form-group textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 14px;
-            font-size: 1rem;
+            padding: 12px 14px;
+            border: 1px solid #cfc8b5;
+            border-radius: 20px;
+            background: #fffdf9;
         }
-
-        .submit-btn {
+        .submit-btn, .download-btn {
             background: #1e3a5f;
             color: white;
             border: none;
-            padding: 14px 22px;
+            padding: 14px;
             font-weight: bold;
             border-radius: 40px;
+            width: 100%;
             cursor: pointer;
             transition: 0.2s;
-            width: 100%;
-        }
-
-        .submit-btn:hover {
-            background: #0f2b3d;
-        }
-
-        .form-message {
-            margin-top: 12px;
-            font-weight: 500;
             text-align: center;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .download-btn { background: #2c6280; margin-bottom: 16px; }
+        .submit-btn:hover, .download-btn:hover { background: #0f2b3d; }
+        .form-message { margin-top: 16px; text-align: center; font-weight: 500; }
+
+        /* Map & Direction */
+        .map-section {
+            background: #eef3f7;
+            border-radius: 32px;
+            padding: 30px;
+            margin-top: 20px;
+        }
+        .direction-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        .direction-text { flex: 1; }
+        .map-iframe { flex: 1; min-height: 280px; border-radius: 24px; overflow: hidden; }
+
+        /* Announcements Sidebar */
+        .announcements-sidebar {
+            position: fixed;
+            top: 110px;
+            right: 22px;
+            width: 310px;
+            background: #ffffffef;
+            backdrop-filter: blur(12px);
+            border-radius: 28px;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+            padding: 20px;
+            z-index: 1000;
+            border-right: 5px solid #f7d44a;
+            transition: all 0.3s;
+        }
+        .close-btn {
+            float: right;
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+        }
+        .announcement-item {
+            margin-bottom: 20px;
+            border-bottom: 1px dashed #e2dccc;
+            padding-bottom: 12px;
         }
 
-        /* Footer */
         footer {
             background: #0f2b3d;
-            color: #ddd;
-            padding: 40px 0 20px;
+            color: #dfe7ef;
+            padding: 48px 0 24px;
+            margin-top: 40px;
         }
-
         .footer-content {
             display: flex;
             flex-wrap: wrap;
-            gap: 40px;
+            gap: 45px;
             justify-content: space-between;
-            margin-bottom: 30px;
         }
-
-        .footer-column h3 {
-            color: #f7d44a;
-            margin-bottom: 18px;
-        }
-
-        .footer-column ul {
-            list-style: none;
-        }
-
-        .footer-column li {
-            margin-bottom: 8px;
-        }
-
-        .footer-column a {
-            color: #cbd5e1;
-            text-decoration: none;
-        }
-
-        .footer-column a:hover {
-            color: white;
-        }
-
-        .copyright {
-            text-align: center;
-            border-top: 1px solid #2c4c6e;
-            padding-top: 20px;
-            font-size: 0.8rem;
-        }
+        .footer-column h3 { color: #f7d44a; margin-bottom: 20px; }
+        .footer-column ul { list-style: none; }
+        .footer-column li { margin-bottom: 9px; }
+        .footer-column a { color: #cddfe7; text-decoration: none; }
+        .copyright { text-align: center; border-top: 1px solid #2e5570; padding-top: 24px; margin-top: 30px; }
 
         @media (max-width: 950px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                width: 100%;
-                background: #1e3a5f;
-                position: absolute;
-                top: 100%;
-                left: 0;
-            }
-            .nav-links.active {
-                display: flex;
-            }
-            .mobile-menu {
-                display: block;
-            }
-            .dropdown {
-                position: static;
-                opacity: 1;
-                visibility: visible;
-                box-shadow: none;
-                background: #10334d;
-                display: none;
-            }
-            .nav-links li:hover .dropdown {
-                display: block;
-            }
-            .dropdown li a {
-                color: #f0f4fa;
-            }
-            .announcements-sidebar {
-                position: relative;
-                top: 0;
-                right: 0;
-                width: 100%;
-                margin-top: 20px;
-                border-radius: 20px;
-            }
-            .two-columns {
-                flex-direction: column;
-            }
-            .slide-content h2 {
-                font-size: 1.8rem;
-            }
+            .nav-links { display: none; flex-direction: column; width: 100%; background: #1e3a5f; position: absolute; top: 100%; left: 0; }
+            .nav-links.active { display: flex; }
+            .mobile-menu { display: block; }
+            .dropdown { position: static; opacity: 1; visibility: visible; display: none; background: #103958; }
+            .nav-links li:hover .dropdown { display: block; }
+            .dropdown li a { color: #f2e8cf; }
+            .announcements-sidebar { position: relative; top: 0; right: 0; width: 100%; margin-top: 20px; }
+            .two-columns { flex-direction: column; }
+            .direction-details { flex-direction: column; }
+            .slide-content h2 { font-size: 1.8rem; }
         }
     </style>
 </head>
 <body>
-    <div class="top-bar">
-        <div class="container">
-            <a href="portal.html">Student Portal</a>
-            <a href="apply.html">Apply Admission Now</a>
-            <a href="admin.html">Admin</a>
+<div class="top-bar">
+    <div class="container">
+        <a href="#">Student Portal 2026</a>
+        <a href="#">Apply Now</a>
+        <a href="#">Admin Login</a>
+    </div>
+</div>
+
+<header>
+    <div class="container">
+        <div class="logo-section">
+            <div style="background-color:#ebd573; color:#1a2a6c; display:flex; align-items:center; justify-content:center; font-weight:bold; border-radius:50%; width:65px; height:65px; box-shadow:2px 2px 10px rgba(0,0,0,0.2); font-size:26px;">TVC</div>
+            <div>
+                <h1 class="school-title">TENDO VALLEY TEACHER'S COLLEGE - MURERA</h1>
+                <p class="school-motto">Excellence in Diploma & Certificate Education | Est. 2026 Vision</p>
+            </div>
         </div>
     </div>
+    <nav>
+        <div class="container nav-container">
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About Us</a>
+                    <ul class="dropdown"><li><a href="#">Our History</a></li><li><a href="#">Mission & Vision 2026</a></li><li><a href="#">Leadership & Board</a></li><li><a href="#">Accreditations (TSC/KNEC)</a></li></ul>
+                </li>
+                <li><a href="#">Academics</a>
+                    <ul class="dropdown">
+                        <li><a href="#">📘 Diploma in Primary Education (DPE)</a></li>
+                        <li><a href="#">📙 Diploma in Early Childhood Education</a></li>
+                        <li><a href="#">📗 Diploma in Special Needs Education</a></li>
+                        <li><a href="#">📚 Certificate in ECDE</a></li>
+                        <li><a href="#">💻 Certificate in ICT & Digital Literacy</a></li>
+                        <li><a href="#">🏛️ Department of Languages & Humanities</a></li>
+                        <li><a href="#">🔬 Department of Science & Pedagogy</a></li>
+                        <li><a href="#">📅 Academic Calendar 2026</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Admissions</a>
+                    <ul class="dropdown">
+                        <li><a href="#">📝 Online Application</a></li>
+                        <li><a href="#">📋 Admission Requirements</a></li>
+                        <li><a href="#">💰 Fee Structure 2026</a></li>
+                        <li><a href="#">🎓 Scholarships & Bursaries</a></li>
+                        <li><a href="#">📄 Download Application Form</a></li>
+                    </ul>
+                </li>
+                <li><a href="#">Campus Life</a>
+                    <ul class="dropdown"><li><a href="#">🏠 Accommodation</a></li><li><a href="#">⚽ Sports & Clubs</a></li><li><a href="#">🍽️ Dining Services</a></li><li><a href="#">🩺 Health & Wellness</a></li></ul>
+                </li>
+                <li><a href="#">News & Events</a></li>
+                <li><a href="#">Contact & Maps</a></li>
+            </ul>
+            <div class="mobile-menu">☰</div>
+        </div>
+    </nav>
+</header>
 
-    <header>
+<section class="hero-slider">
+    <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://placehold.co/1600x600/236b4e/white?text=Tendo+Valley+2026+Graduation');">
+        <div class="slide-content"><h2>Shape Tomorrow's Classrooms</h2><p>Kenya's premier Diploma & Certificate Teacher Training Institute.</p><a href="#" class="btn">Explore Diplomas</a></div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://placehold.co/1600x600/3d6e5a/white?text=Modern+Learning+Hub');">
+        <div class="slide-content"><h2>Next-Gen Teaching Facilities</h2><p>Smart classrooms, model ECDE lab, and ICT center.</p><a href="#" class="btn">Virtual Tour</a></div>
+    </div>
+    <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url('https://placehold.co/1600x600/b5733f/white?text=Meru+National+Park+Backdrop');">
+        <div class="slide-content"><h2>Study Near Meru National Park</h2><p>Serene environment perfect for academic excellence.</p><a href="#" class="btn">Visit Campus</a></div>
+    </div>
+    <div class="slider-nav"><div class="slider-dot active"></div><div class="slider-dot"></div><div class="slider-dot"></div></div>
+</section>
+
+<main>
+    <!-- Why choose with Kenyan orgs -->
+    <section class="section section-light">
         <div class="container">
-            <div class="logo-section">
-                <div style="background-color:#ebd573; color:#1a2a6c; display:flex; align-items:center; justify-content:center; font-weight:bold; border-radius:50%; width:60px; height:60px; box-shadow:2px 2px 8px rgba(0,0,0,0.3); font-size:24px;">TVC</div>
-                <div>
-                    <h1 class="school-title">TENDO VALLEY TEACHER'S COLLEGE - MURERA</h1>
-                    <p class="school-motto">Excellence in Education | Shaping Future Educators</p>
-                </div>
+            <h2 class="section-title">Why Tendo Valley College?</h2>
+            <div class="features-grid">
+                <div class="feature-card"><div class="feature-icon">🤝</div><h3>Kenyan & Global Partnerships</h3><p>Collaborations with <strong>Kenya Institute of Curriculum Development (KICD)</strong>, TSC</p></div>
+                <div class="feature-card"><div class="feature-icon">🧑‍🏫</div><h3>TSC Accredited</h3><p>All diploma programs approved by Teachers Service Commission, 100% teaching practice placement.</p></div>
+                <div class="feature-card"><div class="feature-icon">📜</div><h3>Affordable Certificates</h3><p>Certificate in ECDE & ICT – ideal for school leavers and career progression.</p></div>
+                <div class="feature-card"><div class="feature-icon">🗺️</div><h3>Prime Location</h3><p>Next to Meru National Park Gate, only 100M from Murera Market.</p></div>
             </div>
-        </div>
-        <nav>
-            <div class="container nav-container">
-                <ul class="nav-links">
-                    <li><a href="#">Home</a></li>
-                    <li><a href="#">About Us</a>
-                        <ul class="dropdown">
-                            <li><a href="#">Our History</a></li>
-                            <li><a href="#">Mission & Vision</a></li>
-                            <li><a href="#">Leadership</a></li>
-                            <li><a href="#">Accreditations</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="#">Academics</a>
-                        <ul class="dropdown">
-                            <li><a href="#">📘 Diploma in Primary Education</a></li>
-                            <li><a href="#">📙 Diploma in Early Childhood</a></li>
-                            <li><a href="#">📗 Bachelor of Education (Arts)</a></li>
-                            <li><a href="#">🏛️ Department of Languages</a></li>
-                            <li><a href="#">🔬 Department of Sciences & ICT</a></li>
-                            <li><a href="#">👩‍🏫 Faculty Profiles</a></li>
-                            <li><a href="#">📅 Academic Calendar 2025</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="#">Admissions</a>
-                        <ul class="dropdown">
-                            <li><a href="#">📝 Apply Now (Online)</a></li>
-                            <li><a href="#">📋 Admission Requirements</a></li>
-                            <li><a href="#">💰 Tuition & Fees</a></li>
-                            <li><a href="#">🎓 Scholarships & Financial Aid</a></li>
-                        </ul>
-                    </li>
-                    <li><a href="#">Campus Life</a></li>
-                    <li><a href="#">News & Events</a></li>
-                    <li><a href="#">Contact Us</a></li>
-                </ul>
-                <div class="mobile-menu">☰</div>
-            </div>
-        </nav>
-    </header>
-
-    <section class="hero-slider">
-        <div class="slide active" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://placehold.co/1600x500/2c5a7a/white?text=Tendo+Valley+Graduation+Ceremony');">
-            <div class="slide-content">
-                <h2>Welcome to Tendo Valley College</h2>
-                <p>Where academic excellence meets personal growth. Discover your potential in our vibrant learning community.</p>
-                <a href="#" class="btn">Explore Our Programs</a>
-            </div>
-        </div>
-        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://placehold.co/1600x500/2e6b47/white?text=Modern+Library+%26+Tech+Hub');">
-            <div class="slide-content">
-                <h2>State-of-the-Art Facilities</h2>
-                <p>Our campus features modern laboratories, libraries, and sports facilities to support holistic development.</p>
-                <a href="#" class="btn">Virtual Campus Tour</a>
-            </div>
-        </div>
-        <div class="slide" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://placehold.co/1600x500/aa6f2e/white?text=Students+in+Action+Volleyball+Tournament');">
-            <div class="slide-content">
-                <h2>Join Our Community</h2>
-                <p>Become part of a diverse and inclusive community that values innovation, collaboration, and excellence.</p>
-                <a href="#" class="btn">Apply Now</a>
-            </div>
-        </div>
-        <div class="slider-nav">
-            <div class="slider-dot active"></div>
-            <div class="slider-dot"></div>
-            <div class="slider-dot"></div>
         </div>
     </section>
 
-    <main>
-        <section class="content-section">
-            <div class="container">
-                <h2 class="section-title">Why Choose Tendo Valley College?</h2>
-                <div class="features">
-                    <div class="feature-card">
-                        <div class="feature-img">🎓</div>
-                        <h3>Academic Excellence</h3>
-                        <p>Rigorous curriculum, experienced faculty & high pass rates. Our teacher trainees excel in national exams.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-img">🌍</div>
-                        <h3>Global Perspective</h3>
-                        <p>Exchange programs, partnerships with global educators, and intercultural competence.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-img">🤝</div>
-                        <h3>Community Engagement</h3>
-                        <p>Outreach teaching practice, digital literacy for local schools, and impactful volunteering.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Full Admission Requirements + Live Form -->
-        <section class="admission-requirements-form">
-            <div class="container">
-                <h2 class="section-title" style="background: transparent;">📋 Admissions & Online Application</h2>
-                <div class="two-columns">
-                    <!-- Requirements generated dynamically but fully visible -->
-                    <div class="requirements-box">
-                        <h3>✅ General Entry Requirements</h3>
-                        <ul class="req-list">
-                            <li>Kenya Certificate of Secondary Education (KCSE) mean grade C+ (Plus) or equivalent.</li>
-                            <li>Minimum C+ in English, Mathematics, and a teaching subject (Humanities/Science).</li>
-                            <li>For Diploma in ECDE: C plain with relevant experience may be considered.</li>
-                            <li>Bachelor of Education: Recognized Diploma or KCSE mean grade C+ & two principal passes.</li>
-                            <li>Copy of National ID/Passport & recent passport photo.</li>
-                            <li>Two recommendation letters (from former school/employer).</li>
-                            <li>Application fee of KES 1,500 (non-refundable).</li>
-                        </ul>
-                        <p style="margin-top: 12px; background:#eef2ff; padding:12px; border-radius:16px;"><strong>📌 Note:</strong> International students must provide equivalency certificate from KNEC.</p>
-                    </div>
-
-                    <!-- Live interactive form with validation matching realistic academic submission -->
-                    <div class="form-box">
-                        <h3>🎓 Apply Now (Live Form)</h3>
-                        <form id="admissionForm">
-                            <div class="form-group">
-                                <label>Full Name *</label>
-                                <input type="text" id="fullname" placeholder="e.g., Jane Achieng Omondi" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Email Address *</label>
-                                <input type="email" id="email" placeholder="jane.omondi@example.com" required>
-                            </div>
-                            <div class="form-group">
-                                <label>Phone Number *</label>
-                                <input type="tel" id="phone" placeholder="+254712345678" required>
-                            </div>
-                            <div class="form-group">
-                                <label>KCSE Mean Grade *</label>
-                                <select id="kcseGrade" required>
-                                    <option value="">-- Select Grade --</option>
-                                    <option value="A">A (Excellent)</option>
-                                    <option value="A-">A-</option>
-                                    <option value="B+">B+</option>
-                                    <option value="B">B</option>
-                                    <option value="B-">B-</option>
-                                    <option value="C+">C+ (Minimum Requirement)</option>
-                                    <option value="C">C (Consideration with bridging)</option>
-                                    <option value="C-">C-</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Program of Interest *</label>
-                                <select id="program" required>
-                                    <option value="">--Choose Program--</option>
-                                    <option value="Diploma in Primary Education">📘 Diploma in Primary Education</option>
-                                    <option value="Diploma in Early Childhood Development">📙 Diploma in Early Childhood Development</option>
-                                    <option value="Bachelor of Education (Arts)">📗 Bachelor of Education (Arts)</option>
-                                    <option value="PGDE - Postgraduate Diploma">🎓 PGDE - Postgraduate Diploma</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label>Upload KCSE Result Slip (Simulated, optional)</label>
-                                <input type="file" id="resultFile" accept=".pdf,.jpg,.png">
-                                <small style="color:#4a627a;">Max 2MB (demo only — preview purpose)</small>
-                            </div>
-                            <div class="form-group">
-                                <label>Additional Comments</label>
-                                <textarea rows="2" placeholder="Any achievements or special needs?"></textarea>
-                            </div>
-                            <button type="submit" class="submit-btn">🚀 Submit Application</button>
-                            <div id="formFeedback" class="form-message"></div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Announcements Sidebar remains functional and realistic -->
-    <div class="announcements-sidebar" id="announcementBox">
-        <button class="close-btn" id="closeAnnounceBtn">×</button>
-        <h3>📢 Latest Updates</h3>
-        <div class="announcement-item">
-            <h4>School Reopening 2025</h4>
-            <p>The college reopens on <strong>Monday, 12th January 2025</strong> for new & continuing students.</p>
-            <span class="date">Posted: 3rd Jan 2025</span>
-        </div>
-        <div class="announcement-item">
-            <h4>Mid-Term Exams Schedule</h4>
-            <p>Mid-Terms: <strong>17th–21st February 2025</strong>. Timetables posted at the portal.</p>
-            <span class="date">Posted: 1st Feb 2025</span>
-        </div>
-        <div class="announcement-item">
-            <h4>ICT & Coding Week</h4>
-            <p>Innovation Week: 10th – 14th March 2025. Guest speakers from EdTech.</p>
-            <span class="date">Posted: 25th Feb 2025</span>
-        </div>
-        <div class="announcement-item">
-            <h4>End of Term Closing</h4>
-            <p>Closing day: <strong>4th April 2025</strong>. Buses depart at 2:00 PM.</p>
-            <span class="date">Posted: 20th Mar 2025</span>
-        </div>
-    </div>
-
-    <footer>
+    <!-- Programs (Only Diploma & Certificate) -->
+    <section class="section section-alt">
         <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Contact Us</h3>
-                    <p>Tendo Valley Road, Murera Sub-County<br>P.O. Box 123-00200, Nairobi</p>
-                    <p>📞 +254 701 234 567<br>✉️ admissions@tendovalley.ac.ke</p>
-                </div>
-                <div class="footer-column">
-                    <h3>Quick Links</h3>
-                    <ul><li><a href="#">Academic Calendar</a></li><li><a href="#">Campus Map</a></li><li><a href="#">Library e-Resources</a></li><li><a href="#">Careers at TVC</a></li></ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Resources</h3>
-                    <ul><li><a href="#">Student Portal</a></li><li><a href="#">Faculty Dashboard</a></li><li><a href="#">Alumni Network</a></li><li><a href="#">Support TVC</a></li></ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Connect</h3>
-                    <ul><li><a href="#">Facebook</a></li><li><a href="#">Twitter</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul>
+            <h2 class="section-title">📚 Our Programs (2026 Intake)</h2>
+            <div class="programs-showcase">
+                <div class="program-item"><h3>📘 Diploma in Primary Education</h3><p>2 years | TSC accredited | CBC & Competency-Based Curriculum training. Teaching practice in partner schools.</p><span>📌 Intakes: Jan/May/Sep 2026</span></div>
+                <div class="program-item"><h3>📙 Diploma in Early Childhood Education</h3><p>Hands-on Montessori, child psychology & administration. Perfect for preschool leadership.</p><span>✔️ Government HELB loans available</span></div>
+                <div class="program-item"><h3>📗 Diploma in Special Needs Education</h3><p>Inclusive education, assistive technology, and intervention strategies.</p><span>✨ Internship with special units in Meru County</span></div>
+                <div class="program-item"><h3>📚 Certificate in ECDE</h3><p>1 year program for daycare & pre-primary teachers. KNEC examined.</p><span>🔖 Affordable fees & flexible payment</span></div>
+                <div class="program-item"><h3>💻 Certificate in ICT & Digital Literacy</h3><p>Computer applications, digital teaching resources, content creation.</p><span>📅 Evening/Weekend classes available</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Directions & Google Map (GPRS mapping Murera Market, next to Meru National Park Gate) -->
+    <section class="section section-light">
+        <div class="container">
+            <h2 class="section-title">📍 Directions & Campus GPS Location</h2>
+            <div class="map-section">
+                <div class="direction-details">
+                    <div class="direction-text">
+                        <h3>📌 Easy Access from Murera Market</h3>
+                        <p><strong>Address:</strong> Murera Market Road, adjacent to Meru National Park Main Gate, Murera Ward, Meru County, Kenya.</p>
+                        <p><strong>GPS Coordinates:</strong> 0.1762° N, 38.2125° E (approx – Murera Gate Junction)</p>
+                        <p><strong>Getting Here:</strong> From Murera Market, take the tarmac road towards Meru National Park for 100M. The college is on the left with a green arch.</p>
+                        <p><strong>Public Transport:</strong> Matatus from Maua Town main stage to Murera Market, 40min.  </p>
+                        <p><strong>📞 Contact for Directions:</strong> +254 712 345 678</p>
+                    </div>
+                    <div class="map-iframe">
+                        <iframe 
+                            src="https://maps.google.com/maps?q=Murera%20Market%20Meru%20National%20Park%20Gate&t=&z=14&ie=UTF8&iwloc=&output=embed" 
+                            width="100%" height="280" style="border:0; border-radius: 20px;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
                 </div>
             </div>
-            <div class="copyright"><p>&copy; 2026 Tendo Valley College — Teacher's College of Excellence. All rights reserved.</p></div>
         </div>
-    </footer>
+    </section>
 
-    <script>
-        // Mobile Menu Toggle
-        const mobileMenu = document.querySelector('.mobile-menu');
-        const navLinks = document.querySelector('.nav-links');
-        if(mobileMenu) {
-            mobileMenu.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-            });
+    <!-- Admission Requirements + Enhanced Form with Download & Submit -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">📋 Admission 2026 & Application Portal</h2>
+            <div class="two-columns">
+                <div class="requirements-box">
+                    <h3>✅ Entry Requirements (Diploma & Certificate)</h3>
+                    <ul class="req-list">
+                        <li>Diploma: KCSE Mean Grade C+ (Plus) with C in English & Mathematics.</li>
+                        <li>Certificate in ECDE/ICT: KCSE Mean Grade D+ (Plus) and above.</li>
+                        <li>Special Needs Diploma: C plain plus evidence of interest in inclusive education.</li>
+                        <li>Copy of National ID/Birth Certificate & two recent passport photos.</li>
+                        <li>Recommendation letter from former school principal/employer.</li>
+                        <li>Application Fee: KES 1,000 (non-refundable) – payable via MPESA Paybill 247247.</li>
+                    </ul>
+                    <p style="background:#faf3e0; padding:12px; border-radius:20px;"><strong>📢 2026 Deadlines:</strong> May Intake closes 25th April. September Intake closes 20th August.</p>
+                    <a href="#" id="downloadFormBtn" class="download-btn" style="display:block; text-align:center; margin-top:20px;">📥 Download Application Form (PDF)</a>
+                </div>
+
+                <div class="form-box">
+                    <h3>🎓 Online Admission Form & Document Upload</h3>
+                    <form id="admissionForm" enctype="multipart/form-data">
+                        <div class="form-group"><label>Full Name *</label><input type="text" id="fullname" placeholder="e.g., Joy Muthoni Muriuki" required></div>
+                         
+                        <div class="form-group"><label>Email *</label><input type="email" id="email" placeholder="joy.muthoni@example.com" required></div>
+                        <div class="form-group"><label>Phone Number *</label><input type="tel" id="phone" placeholder="0712345678" required></div>
+                        <div class="form-group"><label>KCSE Mean Grade *</label><select id="kcseGrade" required><option value="">Select Grade</option><option>A</option><option>A-</option><option>B+</option><option>B</option><option>B-</option><option>C+</option><option>C</option><option>C-</option><option>D+</option><option>D</option></select></div>
+                        <div class="form-group"><label>Program Choice *</label><select id="program" required><option value="">-- Choose --</option><option>Diploma in Primary Education</option><option>Diploma in Early Childhood Education</option><option>Diploma in Special Needs Education</option><option>Certificate in ECDE</option><option>Certificate in ICT & Digital Literacy</option></select></div>
+                        <div class="form-group"><label>Upload KCSE Result Slip (PDF/Image)</label><input type="file" id="resultFile" accept=".pdf,.jpg,.png"></div>
+                         
+                        <div class="form-group"><label>Additional Comments / Special Needs</label><textarea rows="2" placeholder="Any disability support, or achievement"></textarea></div>
+                        <button type="submit" class="submit-btn">✅ Submit Application (Online)</button>
+                        <div id="formFeedback" class="form-message"></div>
+                        <p style="font-size:0.75rem; text-align:center; margin-top:12px;">Or download form above, fill and submit physically/dropbox at college reception.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Announcement Sidebar -->
+<div class="announcements-sidebar" id="announcementBox">
+    <button class="close-btn" id="closeAnnounceBtn">×</button>
+    <h3>📢 2026 Updates</h3>
+    <div class="announcement-item"><h4>New Academic Calendar</h4><p>Term 1: 12 Jan - 11 Apr 2026. Term 2: 4 May - 7 Aug 2026.</p><span class="date">Posted: Jan 2026</span></div>
+    <div class="announcement-item"><h4>📌 TVC Scholarship Window</h4><p>Merit-based scholarships for Diploma students. Apply by 28th Feb 2026.</p><span class="date">Updated: 10 Jan 2026</span></div>
+    <div class="announcement-item"><h4>🗺️ Campus Open Day</h4><p>March 15, 2026. Tours, career guidance & on-spot admission.</p><span class="date">New</span></div>
+    <div class="announcement-item"><h4>🏅 TSC Internship Linkages</h4><p>Final year diploma students guaranteed teaching practice in 40+ partner schools.</p><span class="date">Posted: Jan 2026</span></div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column"><h3>Tendo Valley College</h3><p>Murera - Meru National Park Gate Road,<br>P.O Box 205-60600, Murera, Meru, Kenya<br>📞 +254 701 234 567 / +254 723 456 789<br>✉️ registrar@tendovalley.ac.ke</p></div>
+            <div class="footer-column"><h3>Quick Links</h3><ul><li><a href="#">Diploma Programs</a></li><li><a href="#">Certificates</a></li><li><a href="#">Download Prospectus 2026</a></li><li><a href="#">HELB & Bursary</a></li><li><a href="#">Staff Portal</a></li></ul></div>
+            <div class="footer-column"><h3>Resources</h3><ul><li><a href="#">Student Handbook</a></li><li><a href="#">E-Learning Platform</a></li><li><a href="#">Alumni Network</a></li><li><a href="#">Library Catalog</a></li></ul></div>
+            <div class="footer-column"><h3>Connect</h3><ul><li><a href="#">Facebook</a></li><li><a href="#">Twitter/X</a></li><li><a href="#">Instagram</a></li><li><a href="#">WhatsApp Line</a></li></ul></div>
+        </div>
+        <div class="copyright"><p>© 2026 Tendo Valley Teacher's College – Diploma & Certificate Institute. Accredited by TSC & KNEC.</p></div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileBtn = document.querySelector('.mobile-menu');
+    const navList = document.querySelector('.nav-links');
+    if(mobileBtn) mobileBtn.addEventListener('click', () => navList.classList.toggle('active'));
+    
+    // slider
+    let slides = document.querySelectorAll('.slide');
+    let dots = document.querySelectorAll('.slider-dot');
+    let current = 0, timer;
+    function showSlide(index) { slides.forEach(s => s.classList.remove('active')); dots.forEach(d => d.classList.remove('active')); slides[index].classList.add('active'); dots[index].classList.add('active'); current = index; }
+    function nextSlide() { let nxt = (current+1)%slides.length; showSlide(nxt); }
+    timer = setInterval(nextSlide, 4500);
+    dots.forEach((dot,i)=> dot.addEventListener('click',()=>{ clearInterval(timer); showSlide(i); timer=setInterval(nextSlide,4500); }));
+    const hero = document.querySelector('.hero-slider');
+    hero.addEventListener('mouseenter',()=>clearInterval(timer));
+    hero.addEventListener('mouseleave',()=>{ timer=setInterval(nextSlide,4500); });
+    
+    // close announcement
+    const closeAnn = document.getElementById('closeAnnounceBtn');
+    const annBox = document.getElementById('announcementBox');
+    if(closeAnn) closeAnn.addEventListener('click',()=>{ annBox.style.opacity='0'; annBox.style.transform='translateX(100%)'; setTimeout(()=>annBox.style.display='none',300); });
+    
+    // Form submission handler (online)
+    const form = document.getElementById('admissionForm');
+    const feedbackDiv = document.getElementById('formFeedback');
+    form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const name = document.getElementById('fullname').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const grade = document.getElementById('kcseGrade').value;
+        const program = document.getElementById('program').value;
+        const dob = document.getElementById('dob').value;
+        if(!name || !email || !phone || !grade || !program || !dob) {
+            feedbackDiv.innerHTML = "❌ Please fill all required fields (*).";
+            feedbackDiv.style.color = "#b91c1c";
+            return;
         }
-
-        // Slider Functionality
-        const slides = document.querySelectorAll('.slide');
-        const dots = document.querySelectorAll('.slider-dot');
-        let currentSlide = 0;
-        let slideInterval = setInterval(nextSlide, 4000);
-
-        function showSlide(n) {
-            slides.forEach(slide => slide.classList.remove('active'));
-            dots.forEach(dot => dot.classList.remove('active'));
-            slides[n].classList.add('active');
-            dots[n].classList.add('active');
-            currentSlide = n;
+        if(!email.includes('@')){ feedbackDiv.innerHTML = "❌ Valid email required."; return; }
+        const dipRequired = ['A','A-','B+','B','B-','C+'];
+        if(program.includes('Diploma') && !dipRequired.includes(grade)){
+            feedbackDiv.innerHTML = "⚠️ Diploma requires minimum C+. You can apply for Certificate programs instead.";
+            feedbackDiv.style.color = "#b45309";
+            return;
         }
-        function nextSlide() { let next = (currentSlide + 1) % slides.length; showSlide(next); }
-        dots.forEach((dot, idx) => {
-            dot.addEventListener('click', () => {
-                clearInterval(slideInterval);
-                showSlide(idx);
-                slideInterval = setInterval(nextSlide, 4000);
-            });
-        });
-        const slider = document.querySelector('.hero-slider');
-        if(slider){
-            slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
-            slider.addEventListener('mouseleave', () => { slideInterval = setInterval(nextSlide, 4000); });
-        }
-
-        // Close announcement sidebar
-        const closeBtn = document.getElementById('closeAnnounceBtn');
-        const announcementBox = document.getElementById('announcementBox');
-        if(closeBtn){
-            closeBtn.addEventListener('click', () => {
-                announcementBox.style.opacity = '0';
-                announcementBox.style.transform = 'translateX(100%)';
-                setTimeout(() => { announcementBox.style.display = 'none'; }, 300);
-            });
-        }
-
-        // Live Form Submission with validation that matches Requirements
-        const form = document.getElementById('admissionForm');
-        const feedbackDiv = document.getElementById('formFeedback');
-
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const fullname = document.getElementById('fullname').value.trim();
-            const email = document.getElementById('email').value.trim();
-            const phone = document.getElementById('phone').value.trim();
-            const grade = document.getElementById('kcseGrade').value;
-            const program = document.getElementById('program').value;
-
-            if(!fullname || !email || !phone || !grade || !program) {
-                feedbackDiv.innerHTML = "❌ Please fill all required fields (*).";
-                feedbackDiv.style.color = "#b91c1c";
-                return;
-            }
-            // Validate grade meets minimum requirement (C+ at least or higher)
-            const gradeMap = {"A":5,"A-":4.5,"B+":4,"B":3.5,"B-":3,"C+":2.5,"C":2,"C-":1.5};
-            const gradeVal = gradeMap[grade] || 0;
-            if(gradeVal < 2.5 && grade !== "C+") {
-                feedbackDiv.innerHTML = "⚠️ Minimum requirement is KCSE C+. However, bridging courses might be available. Contact admissions.";
-                feedbackDiv.style.color = "#b45309";
-                return;
-            }
-            // simple email pattern
-            if(!email.includes('@') || !email.includes('.')){
-                feedbackDiv.innerHTML = "❌ Please enter a valid email address.";
-                return;
-            }
-            // phone basic check (kenya format demo)
-            if(phone.length < 9){
-                feedbackDiv.innerHTML = "❌ Phone number too short. Use full number.";
-                return;
-            }
-            feedbackDiv.innerHTML = `🎉 Application submitted successfully, ${fullname}! We'll contact you via ${email} within 3 working days regarding ${program}.`;
-            feedbackDiv.style.color = "#15803d";
-            form.reset();
-            // Optionally clear file input if needed
-            document.getElementById('resultFile').value = '';
-        });
-
-        // Additional realistic effect - dropdown refinements
-        console.log("Tendo Valley College — Fully Aligned & Interactive");
-    </script>
+        feedbackDiv.innerHTML = `🎉 Thank you ${name}! Your ${program} application has been submitted. We'll contact you via ${email} within 3 working days.`;
+        feedbackDiv.style.color = "#15803d";
+        form.reset();
+        document.getElementById('resultFile').value = '';
+        document.getElementById('idFile').value = '';
+    });
+    
+    // Download PDF form simulation (actual download generates dummy pdf content)
+    const downloadBtn = document.getElementById('downloadFormBtn');
+    downloadBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const content = `TENDO VALLEY TEACHER'S COLLEGE - APPLICATION FORM 2026\n\nFULL NAME: __________________\nDOB: ________   KCSE GRADE: ______\nPROGRAM: ( ) DIPLOMA PRIMARY  ( ) DIPLOMA ECDE  ( ) DIPLOMA SNE  ( ) CERT ECDE ( ) CERT ICT\n\nID NUMBER: ___________ PHONE: ____________\nEMAIL: _______________________________\n\nREQUIREMENTS CHECKLIST: Attach KCSE Slip, ID copy, 2 passport photos.\n\nSubmit to: Registrar, Tendo Valley College, Murera (next to Meru National Park Gate).\n\n--- OFFICIAL USE ONLY ---`;
+        const blob = new Blob([content], {type: 'application/pdf'});
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'TVC_ApplicationForm_2026.pdf';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    });
+</script>
 </body>
 </html>

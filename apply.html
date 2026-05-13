@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Admission Form - Tendo Valley Teachers College</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #084298;
+            --accent-color: #ffc107;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-download {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: #212529;
+        }
+        
+        .btn-download:hover {
+            background-color: #e0a800;
+            border-color: #e0a800;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            font-weight: bold;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        .nav-tabs .nav-link {
+            color: #6c757d;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        
+        .step-indicator::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #e9ecef;
+            z-index: 1;
+        }
+        
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        .step.active .step-number {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .step.completed .step-number {
+            background-color: #198754;
+            color: white;
+        }
+        
+        .step-label {
+            font-size: 0.85rem;
+            text-align: center;
+        }
+        
+        .footer {
+            background-color: #343a40;
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: 3rem;
+        }
+        
+        .confirmation {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .confirmation i {
+            font-size: 4rem;
+            color: #198754;
+            margin-bottom: 1rem;
+        }
+        
+        /* Printable PDF Form Styles */
+        .pdf-form {
+            display: none;
+            padding: 20px;
+            background: white;
+            font-family: Arial, sans-serif;
+        }
+        
+        .pdf-header {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .pdf-section {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 15px;
+        }
+        
+        .pdf-section-title {
+            background-color: #f8f9fa;
+            padding: 8px;
+            margin: -15px -15px 15px -15px;
+            border-bottom: 1px solid #ddd;
+            font-weight: bold;
+        }
+        
+        .form-field {
+            border-bottom: 1px dotted #999;
+            min-height: 20px;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+        }
+        
+        .signature-line {
+            border-top: 1px solid #000;
+            width: 300px;
+            margin-top: 40px;
+        }
+        
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            
+            .form-container {
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+            
+            .pdf-form {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header text-center">
+        <div class="container">
+            <h1 class="display-4">Tendo Valley Teachers College</h1>
+            <p class="lead">Student Admission Application</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Navigation Tabs -->
+        <ul class="nav nav-tabs mb-4 no-print" id="admissionTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="online-tab" data-bs-toggle="tab" data-bs-target="#online" type="button" role="tab">Online Application</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="download-tab" data-bs-toggle="tab" data-bs-target="#download" type="button" role="tab">Download Form</button>
+            </li>
+        </ul>
+
+        <!-- Tab Content -->
+        <div class="tab-content">
+            <!-- Online Application Tab -->
+            <div class="tab-pane fade show active" id="online" role="tabpanel">
+                <div class="form-container">
+                    <h2 class="section-title">Online Admission Application</h2>
+                    <p class="mb-4">Please complete all sections of this form. Fields marked with <span class="text-danger">*</span> are required.</p>
+                    
+                    <!-- Step Indicator -->
+                    <div class="step-indicator no-print">
+                        <div class="step active" data-step="1">
+                            <div class="step-number">1</div>
+                            <div class="step-label">Personal Info</div>
+                        </div>
+                        <div class="step" data-step="2">
+                            <div class="step-number">2</div>
+                            <div class="step-label">Education</div>
+                        </div>
+                        <div class="step" data-step="3">
+                            <div class="step-number">3</div>
+                            <div class="step-label">Program & Documents</div>
+                        </div>
+                        <div class="step" data-step="4">
+                            <div class="step-number">4</div>
+                            <div class="step-label">Review & Submit</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Form Sections -->
+                    <form id="admissionForm">
+                        <!-- Personal Information Section -->
+                        <div class="form-section active" id="section1">
+                            <h3 class="mb-4">Personal Information</h3>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label required">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label required">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="dob" class="form-label required">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dob" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label required">Gender</label>
+                                    <div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="gender" id="male" value="male" required>
+                                            <label class="form-check-label" for="male">Male</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="gender" id="female" value="female">
+                                            <label class="form-check-label" for="female">Female</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="radio" name="gender" id="other" value="other">
+                                            <label class="form-check-label" for="other">Other</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label required">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label required">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="address" class="form-label required">Residential Address</label>
+                                <textarea class="form-control" id="address" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="city" class="form-label required">City</label>
+                                    <input type="text" class="form-control" id="city" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="country" class="form-label required">Country</label>
+                                    <input type="text" class="form-control" id="country" required>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary" disabled>Previous</button>
+                                <button type="button" class="btn btn-primary next-step" data-next="2">Next</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Educational Background Section -->
+                        <div class="form-section" id="section2">
+                            <h3 class="mb-4">Educational Background</h3>
+                            
+                            <div class="mb-3">
+                                <label for="highSchool" class="form-label required">High School Name</label>
+                                <input type="text" class="form-control" id="highSchool" required>
+                            </div>
+                            
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <label for="graduationYear" class="form-label required">Year of Graduation</label>
+                                    <input type="number" class="form-control" id="graduationYear" min="1980" max="2030" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="gpa" class="form-label required">GPA / Average Score</label>
+                                    <input type="number" step="0.01" class="form-control" id="gpa" min="0" max="4.0" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="qualifications" class="form-label">Qualifications/Certificates (if any)</label>
+                                <textarea class="form-control" id="qualifications" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Have you previously attended a college/university?</label>
+                                <div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="previousCollege" id="prevCollegeYes" value="yes">
+                                        <label class="form-check-label" for="prevCollegeYes">Yes</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="previousCollege" id="prevCollegeNo" value="no" checked>
+                                        <label class="form-check-label" for="prevCollegeNo">No</label>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div id="previousCollegeInfo" class="mt-3" style="display: none;">
+                                <div class="mb-3">
+                                    <label for="previousInstitution" class="form-label">Previous Institution Name</label>
+                                    <input type="text" class="form-control" id="previousInstitution">
+                                </div>
+                                
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        <label for="previousProgram" class="form-label">Program Studied</label>
+                                        <input type="text" class="form-control" id="previousProgram">
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="previousYears" class="form-label">Years Attended</label>
+                                        <input type="number" class="form-control" id="previousYears" min="1" max="10">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="1">Previous</button>
+                                <button type="button" class="btn btn-primary next-step" data-next="3">Next</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Program Selection & Documents Section -->
+                        <div class="form-section" id="section3">
+                            <h3 class="mb-4">Program Selection & Documents</h3>
+                            
+                            <div class="mb-3">
+                                <label for="program" class="form-label required">Program of Interest</label>
+                                <select class="form-select" id="program" required>
+                                    <option value="" selected disabled>Select a program</option>
+                                    <option value="early-childhood">Early Childhood Education</option>
+                                    <option value="primary-education">Primary Education</option>
+                                    <option value="special-needs">Special Needs Education</option>
+                                    <option value="educational-admin">Educational Administration</option>
+                                    <option value="curriculum-development">Curriculum Development</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="intake" class="form-label required">Preferred Intake</label>
+                                <select class="form-select" id="intake" required>
+                                    <option value="" selected disabled>Select intake period</option>
+                                    <option value="january">January 2025</option>
+                                    <option value="may">May 2025</option>
+                                    <option value="september">September 2025</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label required">Documents to Upload</label>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="transcript" required>
+                                    <label class="form-check-label" for="transcript">High School Transcript/Certificate</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="idCopy">
+                                    <label class="form-check-label" for="idCopy">National ID/Passport Copy</label>
+                                </div>
+                                <div class="form-check mb-2">
+                                    <input class="form-check-input" type="checkbox" id="photo">
+                                    <label class="form-check-label" for="photo">Passport-sized Photograph</label>
+                                </div>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="recommendation">
+                                    <label class="form-check-label" for="recommendation">Recommendation Letter (Optional)</label>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="additionalInfo" class="form-label">Additional Information</label>
+                                <textarea class="form-control" id="additionalInfo" rows="3" placeholder="Any additional information you would like to share..."></textarea>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="2">Previous</button>
+                                <button type="button" class="btn btn-primary next-step" data-next="4">Next</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Review & Submit Section -->
+                        <div class="form-section" id="section4">
+                            <h3 class="mb-4">Review Your Application</h3>
+                            
+                            <div class="card mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Personal Information</h5>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <p><strong>Full Name:</strong> <span id="reviewName"></span></p>
+                                            <p><strong>Date of Birth:</strong> <span id="reviewDob"></span></p>
+                                            <p><strong>Gender:</strong> <span id="reviewGender"></span></p>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <p><strong>Email:</strong> <span id="reviewEmail"></span></p>
+                                            <p><strong>Phone:</strong> <span id="reviewPhone"></span></p>
+                                            <p><strong>Address:</strong> <span id="reviewAddress"></span></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Educational Background</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>High School:</strong> <span id="reviewHighSchool"></span></p>
+                                    <p><strong>Graduation Year:</strong> <span id="reviewGraduationYear"></span></p>
+                                    <p><strong>GPA:</strong> <span id="reviewGpa"></span></p>
+                                    <p><strong>Previous College:</strong> <span id="reviewPreviousCollege"></span></p>
+                                    <div id="reviewPreviousCollegeDetails" style="display: none;">
+                                        <p><strong>Previous Institution:</strong> <span id="reviewPreviousInstitution"></span></p>
+                                        <p><strong>Program Studied:</strong> <span id="reviewPreviousProgram"></span></p>
+                                        <p><strong>Years Attended:</strong> <span id="reviewPreviousYears"></span></p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="card mb-4">
+                                <div class="card-header bg-light">
+                                    <h5 class="mb-0">Program Selection</h5>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Program:</strong> <span id="reviewProgram"></span></p>
+                                    <p><strong>Intake:</strong> <span id="reviewIntake"></span></p>
+                                </div>
+                            </div>
+                            
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="declaration" required>
+                                <label class="form-check-label" for="declaration">
+                                    I hereby declare that the information provided in this application is true and correct to the best of my knowledge.
+                                </label>
+                            </div>
+                            
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary prev-step" data-prev="3">Previous</button>
+                                <button type="submit" class="btn btn-success">Submit Application</button>
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Confirmation Message (Initially Hidden) -->
+                    <div class="confirmation" id="confirmationMessage" style="display: none;">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <h3>Application Submitted Successfully!</h3>
+                        <p>Thank you for applying to Tendo Valley Teachers College. We have received your application and will contact you within 5-7 business days.</p>
+                        <p>Your application ID: <strong>TVTC-2025-<span id="applicationId"></span></strong></p>
+                        <button class="btn btn-primary mt-3" onclick="window.print()">Print Confirmation</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Download Form Tab -->
+            <div class="tab-pane fade" id="download" role="tabpanel">
+                <div class="form-container text-center">
+                    <h2 class="section-title">Download Admission Form</h2>
+                    <div class="mb-4">
+                        <i class="bi bi-file-earmark-pdf" style="font-size: 4rem; color: #dc3545;"></i>
+                    </div>
+                    <p class="mb-4">Click the button below to download the printable admission form. Fill it out manually and submit it to our admissions office.</p>
+                    
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="card mb-4">
+                                <div class="card-body">
+                                    <h5 class="card-title">Printable Admission Form</h5>
+                                    <p class="card-text">Includes all necessary sections for application to Tendo Valley Teachers College.</p>
+                                    <button class="btn btn-download btn-lg mt-2" id="downloadBtn">
+                                        <i class="bi bi-download me-2"></i> Download Form (PDF)
+                                    </button>
+                                    <button class="btn btn-outline-primary btn-lg mt-2 ms-2" id="printBtn">
+                                        <i class="bi bi-printer me-2"></i> Print Form
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <h5>Submission Instructions</h5>
+                        <p>After filling out the form, please submit it along with required documents to:</p>
+                        <p><strong>Tendo Valley Teachers College Admissions Office</strong><br>
+                        P.O. Box 12345, City, Country<br>
+                        Email: admissions@tendovalley.edu | Phone: +123 456 7890</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Printable PDF Form (Hidden by default) -->
+    <div class="pdf-form" id="pdfForm">
+        <div class="pdf-header">
+            <h1>TENDO VALLEY TEACHERS COLLEGE</h1>
+            <h2>STUDENT ADMISSION APPLICATION FORM</h2>
+            <p>P.O. Box 12345, City, Country | Tel: +123 456 7890 | Email: admissions@tendovalley.edu</p>
+        </div>
+        
+        <div class="pdf-section">
+            <div class="pdf-section-title">PERSONAL INFORMATION</div>
+            <div class="row">
+                <div class="col-6">
+                    <p><strong>First Name:</strong> <span class="form-field"></span></p>
+                </div>
+                <div class="col-6">
+                    <p><strong>Last Name:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <p><strong>Date of Birth:</strong> <span class="form-field"></span></p>
+                </div>
+                <div class="col-6">
+                    <p><strong>Gender:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <p><strong>Email:</strong> <span class="form-field"></span></p>
+                </div>
+                <div class="col-6">
+                    <p><strong>Phone:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>Residential Address:</strong></p>
+                    <div class="form-field" style="min-height: 50px;"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <p><strong>City:</strong> <span class="form-field"></span></p>
+                </div>
+                <div class="col-6">
+                    <p><strong>Country:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pdf-section">
+            <div class="pdf-section-title">EDUCATIONAL BACKGROUND</div>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>High School Name:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <p><strong>Year of Graduation:</strong> <span class="form-field"></span></p>
+                </div>
+                <div class="col-6">
+                    <p><strong>GPA / Average Score:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>Qualifications/Certificates:</strong></p>
+                    <div class="form-field" style="min-height: 50px;"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>Previous College/University:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>Previous Institution (if applicable):</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-6">
+                    <p><strong>Program Studied:</strong> <span class="form-field"></span></p>
+                </div>
+                <div class="col-6">
+                    <p><strong>Years Attended:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pdf-section">
+            <div class="pdf-section-title">PROGRAM SELECTION</div>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>Program of Interest:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>Preferred Intake:</strong> <span class="form-field"></span></p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12">
+                    <p><strong>Additional Information:</strong></p>
+                    <div class="form-field" style="min-height: 80px;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pdf-section">
+            <div class="pdf-section-title">REQUIRED DOCUMENTS CHECKLIST</div>
+            <div class="row">
+                <div class="col-12">
+                    <p>□ High School Transcript/Certificate</p>
+                    <p>□ National ID/Passport Copy</p>
+                    <p>□ Passport-sized Photograph</p>
+                    <p>□ Recommendation Letter (Optional)</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pdf-section">
+            <div class="pdf-section-title">DECLARATION</div>
+            <div class="row">
+                <div class="col-12">
+                    <p>I hereby declare that the information provided in this application is true and correct to the best of my knowledge.</p>
+                    <p>I understand that providing false information may lead to disqualification of my application.</p>
+                </div>
+            </div>
+            <div class="row mt-4">
+                <div class="col-6">
+                    <p><strong>Date:</strong> <span class="form-field"></span></p>
+                </div>
+                <div class="col-6">
+                    <p><strong>Signature:</strong></p>
+                    <div class="signature-line"></div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mt-4 text-center">
+            <p><em>Please submit this completed form along with required documents to:<br>
+            Tendo Valley Teachers College Admissions Office, P.O. Box 12345, Meru, Country</em></p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer text-center">
+        <div class="container">
+            <p>&copy; 2025 Tendo Valley Teachers College. All rights reserved.</p>
+            <p class="mb-0">Contact: info@tendovalley.com | 0746902651</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Form navigation functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            // Step navigation
+            const nextButtons = document.querySelectorAll('.next-step');
+            const prevButtons = document.querySelectorAll('.prev-step');
+            const steps = document.querySelectorAll('.step');
+            
+            nextButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentSection = this.closest('.form-section');
+                    const nextSectionId = this.getAttribute('data-next');
+                    
+                    // Validate current section before proceeding
+                    if (validateSection(currentSection.id)) {
+                        currentSection.classList.remove('active');
+                        document.getElementById(`section${nextSectionId}`).classList.add('active');
+                        
+                        // Update step indicator
+                        updateStepIndicator(nextSectionId);
+                    }
+                });
+            });
+            
+            prevButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const currentSection = this.closest('.form-section');
+                    const prevSectionId = this.getAttribute('data-prev');
+                    
+                    currentSection.classList.remove('active');
+                    document.getElementById(`section${prevSectionId}`).classList.add('active');
+                    
+                    // Update step indicator
+                    updateStepIndicator(prevSectionId);
+                });
+            });
+            
+            // Previous college radio buttons
+            const prevCollegeYes = document.getElementById('prevCollegeYes');
+            const prevCollegeNo = document.getElementById('prevCollegeNo');
+            const prevCollegeInfo = document.getElementById('previousCollegeInfo');
+            
+            prevCollegeYes.addEventListener('change', function() {
+                if (this.checked) {
+                    prevCollegeInfo.style.display = 'block';
+                }
+            });
+            
+            prevCollegeNo.addEventListener('change', function() {
+                if (this.checked) {
+                    prevCollegeInfo.style.display = 'none';
+                }
+            });
+            
+            // Form submission
+            const admissionForm = document.getElementById('admissionForm');
+            admissionForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Update review section with form data
+                updateReviewSection();
+                
+                // Show confirmation message
+                document.querySelectorAll('.form-section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Generate application ID
+                document.getElementById('applicationId').textContent = Math.floor(1000 + Math.random() * 9000);
+                
+                document.getElementById('confirmationMessage').style.display = 'block';
+            });
+            
+            // Download button functionality
+            const downloadBtn = document.getElementById('downloadBtn');
+            downloadBtn.addEventListener('click', function() {
+                generatePDF();
+            });
+            
+            // Print button functionality
+            const printBtn = document.getElementById('printBtn');
+            printBtn.addEventListener('click', function() {
+                window.print();
+            });
+            
+            // Function to update step indicator
+            function updateStepIndicator(activeStep) {
+                steps.forEach(step => {
+                    const stepNumber = step.getAttribute('data-step');
+                    step.classList.remove('active', 'completed');
+                    
+                    if (stepNumber === activeStep) {
+                        step.classList.add('active');
+                    } else if (stepNumber < activeStep) {
+                        step.classList.add('completed');
+                    }
+                });
+            }
+            
+            // Function to validate form section
+            function validateSection(sectionId) {
+                const section = document.getElementById(sectionId);
+                const inputs = section.querySelectorAll('input[required], select[required], textarea[required]');
+                
+                let isValid = true;
+                
+                inputs.forEach(input => {
+                    if (!input.value) {
+                        isValid = false;
+                        input.classList.add('is-invalid');
+                    } else {
+                        input.classList.remove('is-invalid');
+                    }
+                });
+                
+                // Special validation for checkboxes in section 3
+                if (sectionId === 'section3') {
+                    const transcriptCheckbox = document.getElementById('transcript');
+                    if (!transcriptCheckbox.checked) {
+                        isValid = false;
+                        transcriptCheckbox.classList.add('is-invalid');
+                    } else {
+                        transcriptCheckbox.classList.remove('is-invalid');
+                    }
+                }
+                
+                if (!isValid) {
+                    alert('Please fill in all required fields before proceeding.');
+                }
+                
+                return isValid;
+            }
+            
+            // Function to update review section with form data
+            function updateReviewSection() {
+                // Personal Information
+                document.getElementById('reviewName').textContent = 
+                    `${document.getElementById('firstName').value} ${document.getElementById('lastName').value}`;
+                document.getElementById('reviewDob').textContent = document.getElementById('dob').value;
+                document.getElementById('reviewGender').textContent = 
+                    document.querySelector('input[name="gender"]:checked').value;
+                document.getElementById('reviewEmail').textContent = document.getElementById('email').value;
+                document.getElementById('reviewPhone').textContent = document.getElementById('phone').value;
+                document.getElementById('reviewAddress').textContent = 
+                    `${document.getElementById('address').value}, ${document.getElementById('city').value}, ${document.getElementById('country').value}`;
+                
+                // Educational Background
+                document.getElementById('reviewHighSchool').textContent = document.getElementById('highSchool').value;
+                document.getElementById('reviewGraduationYear').textContent = document.getElementById('graduationYear').value;
+                document.getElementById('reviewGpa').textContent = document.getElementById('gpa').value;
+                
+                const prevCollege = document.querySelector('input[name="previousCollege"]:checked').value;
+                document.getElementById('reviewPreviousCollege').textContent = prevCollege === 'yes' ? 'Yes' : 'No';
+                
+                if (prevCollege === 'yes') {
+                    document.getElementById('reviewPreviousCollegeDetails').style.display = 'block';
+                    document.getElementById('reviewPreviousInstitution').textContent = document.getElementById('previousInstitution').value;
+                    document.getElementById('reviewPreviousProgram').textContent = document.getElementById('previousProgram').value;
+                    document.getElementById('reviewPreviousYears').textContent = document.getElementById('previousYears').value;
+                } else {
+                    document.getElementById('reviewPreviousCollegeDetails').style.display = 'none';
+                }
+                
+                // Program Selection
+                document.getElementById('reviewProgram').textContent = 
+                    document.getElementById('program').options[document.getElementById('program').selectedIndex].text;
+                document.getElementById('reviewIntake').textContent = 
+                    document.getElementById('intake').options[document.getElementById('intake').selectedIndex].text;
+            }
+            
+            // Function to generate PDF
+            function generatePDF() {
+                // Show the PDF form for printing/PDF generation
+                const pdfForm = document.getElementById('pdfForm');
+                pdfForm.style.display = 'block';
+                
+                // Use html2canvas to capture the form as an image
+                html2canvas(pdfForm, {
+                    scale: 2, // Higher quality
+                    useCORS: true,
+                    logging: false
+                }).then(canvas => {
+                    // Convert canvas to image data
+                    const imgData = canvas.toDataURL('image/png');
+                    
+                    // Create PDF using jsPDF
+                    const { jsPDF } = window.jspdf;
+                    const pdf = new jsPDF('p', 'mm', 'a4');
+                    
+                    // Calculate dimensions to fit the image on the PDF page
+                    const pdfWidth = pdf.internal.pageSize.getWidth();
+                    const pdfHeight = pdf.internal.pageSize.getHeight();
+                    const imgWidth = canvas.width;
+                    const imgHeight = canvas.height;
+                    const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+                    const imgX = (pdfWidth - imgWidth * ratio) / 2;
+                    const imgY = 10;
+                    
+                    // Add image to PDF
+                    pdf.addImage(imgData, 'PNG', imgX, imgY, imgWidth * ratio, imgHeight * ratio);
+                    
+                    // Save the PDF
+                    pdf.save('Tendo-Valley-Admission-Form.pdf');
+                    
+                    // Hide the PDF form again
+                    pdfForm.style.display = 'none';
+                }).catch(error => {
+                    console.error('Error generating PDF:', error);
+                    alert('Error generating PDF. Please try the print option instead.');
+                    pdfForm.style.display = 'none';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
